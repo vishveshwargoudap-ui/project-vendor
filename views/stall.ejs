@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace store">
+    <a href="/vendors">← Find vendors</a>
+    <%- include('partials/stall', { preview: false }) %>
+    <div class="store-actions"><a href="<%= stall.url %>/report">Report this listing</a></div>
+  </div>
+</main>
+<%- include('partials/footer') %>

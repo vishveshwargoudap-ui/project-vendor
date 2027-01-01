@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace application">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <p class="eyebrow">Municipal record · Private</p>
+    <h1>My registration</h1>
+    <div class="registration-status receipt">
+      <h2><%= record.reference %> · <%= status %></h2>
+      <p>Expires <%= date(expiresAt) %></p>
+      <a class="button primary" href="/records/me/id.pdf" download>Download demo ID (PDF)</a>
+      <p>Print the PDF at actual size. The QR code shows only the status and expiry.</p>
+    </div>
+    <div class="form-panel stack">
+      <section class="application-section">
+        <h2>Registered details</h2>
+        <dl class="facts">
+          <dt>Vendor</dt><dd><%= account.name %></dd>
+          <dt>Mobile on file</dt><dd>+91 <%= record.mobile %></dd>
+          <dt>Stall name</dt><dd><%= record.shopName || 'Not on file' %></dd>
+          <dt>Trade</dt><dd><%= record.trade || 'Not on file' %></dd>
+          <dt>Ward</dt><dd><%= record.ward || 'Not on file' %></dd>
+          <dt>Stall location</dt><dd><%= record.location || 'Not on file' %></dd>
+          <% for (const [key, label] of [['registeredAt', 'Registered'], ['linkedAt', 'Linked'], ['renewedAt', 'Last renewal'], ['correctedAt', 'Last correction']]) { %>
+            <% if (record[key]) { %><dt><%= label %></dt><dd><%= date(record[key]) %></dd><% } %>
+          <% } %>
+        </dl>
+      </section>
+      <section class="application-section">
+        <h2>Manage registration</h2>
+        <p>Your approved details stay in place until an officer approves a change.</p>
+        <% if (open) { %>
+          <p class="note">You have an open application.
+            <a href="<%= open.reference ? '/applications/' + open.reference : '/applications/new' %>"><%= open.reference ? 'View application' : 'Continue draft' %></a>
+          </p>
+        <% } else { %>
+          <div class="record-actions">
+            <a class="button primary" href="/applications/new?type=renewal">Renew registration</a>
+            <a class="button outline" href="/applications/new?type=correction">Correct details</a>
+          </div>
+        <% } %>
+      </section>
+      <% if (applications.some(item => item.reference)) { %>
+        <section class="application-section">
+          <h2>Application history</h2>
+          <% for (const item of applications.filter(item => item.reference)) { %>
+            <p><a href="/applications/<%= item.id %>"><%= workflow.types[item.type] %> · <%= item.reference %></a><br>
+              <%= workflow.statuses[item.status] %> · <%= date(item.submittedAt) %></p>
+          <% } %>
+        </section>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

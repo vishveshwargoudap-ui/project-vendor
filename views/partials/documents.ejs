@@ -1,0 +1,25 @@
+<% if (application.documents.length) { %>
+  <ul class="file-list">
+    <% for (const doc of application.documents) { %>
+      <% const preview = account.role === 'officer' && ['jpeg', 'png'].includes(doc.format); %>
+      <% if (preview) { %>
+      <li class="document-preview">
+        <a href="/applications/documents/<%= doc._id %>/preview" target="_blank" rel="noopener" aria-label="Open <%= doc.name %> at full size in a new tab">
+          <img src="/applications/documents/<%= doc._id %>/preview" alt="Uploaded document · <%= doc.name %>">
+        </a>
+        <div><span><%= doc.name %></span><small>Click image for full size</small></div>
+      </li>
+      <% } else { %>
+      <li>
+        <div>
+          <a href="/applications/documents/<%= doc._id %>" download><%= doc.name %></a>
+          <small><%= Math.ceil(doc.size / 1024) %> KiB</small>
+        </div>
+        <% if (editable) { %>
+          <label class="check"><input type="checkbox" name="remove" value="<%= doc._id %>" aria-label="Remove <%= doc.name %>"> Remove</label>
+        <% } %>
+      </li>
+      <% } %>
+    <% } %>
+  </ul>
+<% } %>

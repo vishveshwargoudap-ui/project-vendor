@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page">
+  <a class="back" href="<%= officer ? '/admin' : '/dashboard' %>">← <%= officer ? 'Officer workspace' : 'Vendor dashboard' %></a>
+  <div class="queue-heading">
+    <h1><%= title %></h1>
+    <% if (officer) { %><a href="/admin/reports">Listing reports</a>
+    <% } else { %><a class="button primary" href="/complaints/new">New complaint</a><% } %>
+  </div>
+  <% if (officer) { %>
+    <h2>Awaiting assignment</h2>
+    <p>Claim a complaint to open the private conversation.</p>
+    <% for (const item of unassigned) { %>
+      <article class="queue-item listing">
+        <div><strong><%= item.reference %></strong><p>Opened <%= date(item.createdAt) %></p></div>
+        <form method="post" action="/admin/complaints/<%= item.reference %>/assign">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="button outline">Assign to me</button>
+        </form>
+      </article>
+    <% } %>
+    <% if (!unassigned.length) { %><p class="note">No complaints are waiting for assignment.</p><% } %>
+    <h2>Assigned to me</h2>
+  <% } else { %>
+    <p>Open a complaint to see replies and send a follow-up to the assigned officer.</p>
+  <% } %>
+  <% if (!items.length) { %>
+    <p class="note"><%= officer ? 'No complaints assigned to you.' : 'You have no complaints yet.' %></p>
+  <% } %>
+  <% for (const item of items) { %>
+    <article class="queue-item listing">
+      <div>
+        <span class="stock-label <%= item.status === 'resolved' ? 'available' : '' %>"><%= statuses[item.status] %></span>
+        <h3><%= item.topic %></h3>
+        <p><%= item.reference %> · Updated <%= date(item.updatedAt) %></p>
+      </div>
+      <a href="<%= threadPath(item.reference) %>">Open thread</a>
+    </article>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

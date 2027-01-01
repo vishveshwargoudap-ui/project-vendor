@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace record-page">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <section class="form-panel">
+      <p class="eyebrow">Municipal registration</p>
+      <h1><%= step === 'verify' ? 'Enter the one-time code' : title %></h1>
+      <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+      <% if (step === 'request') { %>
+        <p>Enter the mobile number on your existing registration. Only use a fictional number from the demo records.</p>
+        <form class="stack" method="post" action="/records/link/request">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div>
+            <label for="mobile">Registered mobile number</label>
+            <div class="phone-field">
+              <span>+91</span>
+              <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit number" maxlength="18" required>
+            </div>
+          </div>
+          <button class="button primary">Request code</button>
+        </form>
+      <% } else if (step === 'verify') { %>
+        <p role="status">If this number matches an available record, a code was sent to the mobile on file.</p>
+        <p>Only the newest code works. It expires in <%= minutes %> minutes or after <%= attempts %> failed attempts.</p>
+        <form class="stack" method="post" action="/records/link/verify">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div>
+            <label for="code">Six-digit code</label>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          </div>
+          <button class="button primary">Verify and link record</button>
+        </form>
+        <p><a href="/records/link">Request a new code</a></p>
+      <% } else { %>
+        <p role="status">Mobile verification is currently unavailable.</p>
+      <% } %>
+      <% if (step !== 'unavailable') { %>
+        <p class="note">Demo only. No real SMS is sent. Ask the developer for the code from the private test outbox.</p>
+      <% } %>
+      <a href="/records/support">Changed your mobile number?</a>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

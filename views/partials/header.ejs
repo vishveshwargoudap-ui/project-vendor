@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the VendorSetu street vendor registry and support portal. A college demonstration with fictional stalls.">
+  <title><%= title %> | VendorSetu</title>
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/accounts.css">
+  <% if (typeof maps !== 'undefined' && maps) { %>
+    <link rel="stylesheet" href="/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/css/maps.css">
+    <script src="/leaflet/leaflet.js" defer></script>
+    <script src="/js/maps.js" defer></script>
+  <% } %>
+  <script src="/js/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="VendorSetu home">
+      <img width="44" height="44" src="/images/logo.svg" alt="">VendorSetu
+    </a>
+    <button type="button" hidden class="menu-button" aria-expanded="false" aria-controls="primary" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="primary" aria-label="Main">
+      <a href="/" <%- page === 'home' ? 'aria-current="page"' : '' %>>Home</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="/vendors" <%- page === 'vendors' ? 'aria-current="page"' : '' %>>Find vendors</a>
+      <a href="/help" <%- page === 'help' ? 'aria-current="page"' : '' %>>Help</a>
+      <% if (typeof account !== 'undefined' && account) { %>
+        <a href="<%= account.role === 'vendor' ? '/dashboard' : '/admin' %>">My workspace</a>
+      <% } %>
+    </nav>
+    <% if (typeof account !== 'undefined' && account) { %>
+    <form class="signout" action="/logout" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="button outline officer">Sign out</button>
+    </form>
+    <% } else { %>
+    <a class="officer button outline" href="/officer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5.4 3 9 3.5v6c0 5-4 8.4-9 10.5-5-2.1-9-5.5-9-10.5v-6C6.6 5 9 4 12 2Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>
+      Officer sign in
+    </a>
+    <% } %>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+<section class="registration-status store-preview">
+  <p class="eyebrow"><%= preview ? 'Shop preview · Only you can see this' : 'Vendor directory' %></p>
+  <h1><%= stall.shopName || 'Your stall' %></h1>
+  <%- include('stall-location', { stall }) %>
+  <% if (stall.pin) { %><p>Public pin · <%= stall.pin[1] %>, <%= stall.pin[0] %></p><% } %>
+  <%- include('directions', { stall }) %>
+</section>
+<h2>Products</h2>
+<% if (!stall.products.length) { %><p>No available products listed.</p><% } %>
+<div class="product-grid">
+  <% for (const item of stall.products) { %><%- include('product-card', { item, manage: false }) %><% } %>
+</div>

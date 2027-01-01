@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace record-page">
+    <section class="form-panel">
+      <p class="eyebrow">Step 2 of 2 · Sign in</p>
+      <h1>Verify your sign-in</h1>
+      <% if (resent) { %><p class="success" role="status">A new code is ready. Your previous code has expired.</p><% } %>
+      <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+      <% if (!restart) { %>
+        <% if (demo) { %>
+          <p>The code for <strong><%= email %></strong> is in the private demo outbox. No real email was sent.</p>
+          <p class="note">For local testing, run <code>npm.cmd run email:outbox</code> in the project terminal.</p>
+        <% } else { %>
+          <p>Enter the one-time code we emailed to <strong><%= email %></strong>.</p>
+        <% } %>
+        <form class="stack" action="/login/verify" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div>
+            <label for="code">Six-digit sign-in code</label>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" pattern="[0-9]{6}" aria-describedby="code-info" autofocus>
+            <p id="code-info">Only the newest code works. It expires in <%= codeMinutes %> minutes or after <%= maxGuesses %> incorrect attempts.</p>
+          </div>
+          <button class="button primary">Verify and sign in</button>
+        </form>
+        <form class="stack" method="post" action="/login/resend">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="button outline">Send a new code</button>
+        </form>
+      <% } %>
+      <a href="<%= loginPath %>">Back to sign in</a>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

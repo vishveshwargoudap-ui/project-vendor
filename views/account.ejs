@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+<% const register = page === 'register'; const officer = page === 'officer'; %>
+<main id="main" class="account-page">
+  <div class="wrap account-layout">
+    <aside class="account-story">
+      <p class="eyebrow"><%= officer ? 'Officer access' : 'Vendor account' %></p>
+      <h2><% if (officer) { %>Your review<br><em>workspace.</em><% } else { %>A private space<br>for <em>your stall.</em><% } %></h2>
+      <p><%= officer ? 'Only designated demo officers can access the review workspace.' : 'Keep your stall details in one place. You decide what customers can see.' %></p>
+      <img src="/images/market.png" alt="" width="1536" height="1024">
+    </aside>
+    <section class="form-panel">
+      <h1><%= title %></h1>
+      <p><% if (register) { %>Use fictional details for this college demo.<% } else { %>Enter your email and password. You’ll verify a one-time code on the next screen.<% } %></p>
+      <% if (Object.keys(errors).length) { %>
+        <p class="problem" role="alert"><%= errors.form || 'Check the highlighted fields and enter your password again.' %></p>
+      <% } %>
+      <form method="post" action="/<%= page %>" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% if (register) { %>
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" maxlength="80" autocomplete="name" placeholder="Meera Rao" value="<%= fields.name %>" required <%- errors.name ? 'aria-invalid="true" aria-describedby="name-error"' : '' %>>
+            <% if (errors.name) { %><span class="field-error" id="name-error"><%= errors.name %></span><% } %>
+          </div>
+        <% } %>
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="username" placeholder="you@example.com" value="<%= fields.email %>" required <%- errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
+          <% if (errors.email) { %><span class="field-error" id="email-error"><%= errors.email %></span><% } %>
+        </div>
+        <% if (register) { %>
+          <div>
+            <label for="mobile">Mobile number</label>
+            <div class="phone-field">
+              <span>+91</span>
+              <input id="mobile" type="tel" inputmode="tel" name="mobile" autocomplete="tel-national" maxlength="18" placeholder="10-digit number" value="<%= fields.mobile %>" required <%- errors.mobile ? 'aria-invalid="true" aria-describedby="mobile-error"' : '' %>>
+            </div>
+            <% if (errors.mobile) { %><span class="field-error" id="mobile-error"><%= errors.mobile %></span><% } %>
+          </div>
+        <% } %>
+        <div>
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" required autocomplete="<%= register ? 'new-password' : 'current-password' %>" <%- register ? 'minlength="8" maxlength="72" placeholder="At least 8 characters"' : '' %> <%- errors.password ? 'aria-invalid="true" aria-describedby="password-error"' : '' %>>
+            <button type="button" id="show-password" aria-controls="password" hidden>Show</button>
+          </div>
+          <% if (errors.password) { %><span class="field-error" id="password-error"><%= errors.password %></span><% } %>
+        </div>
+        <button class="button primary"><%= register ? 'Create vendor account' : 'Sign in' %> <%- include('partials/arrow') %></button>
+      </form>
+      <p class="switch-account">
+        <% if (register) { %>Already have an account? <a href="/login">Sign in</a>
+        <% } else if (officer) { %>Are you a vendor? <a href="/login">Vendor sign in</a>
+        <% } else { %>New to VendorSetu? <a href="/register">Register as a vendor</a><% } %>
+      </p>
+    </section>
+  </div>
+</main>
+<script src="/js/password.js" defer></script>
+<%- include('partials/footer') %>

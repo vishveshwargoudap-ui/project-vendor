@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VendorSetu · Demo ID verification</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/accounts.css">
+</head>
+<body>
+  <main class="account-page">
+    <div class="wrap workspace record-page">
+      <section class="form-panel verification">
+        <p class="eyebrow">VendorSetu · DEMO</p>
+        <h1>ID verification</h1>
+        <dl class="facts">
+          <dt>Status</dt><dd><%= status %></dd>
+          <% if (expiry) { %><dt>Expiry</dt><dd><%= expiry %></dd><% } %>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

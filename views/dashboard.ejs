@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace">
+    <p class="eyebrow">Vendor dashboard</p>
+    <h1>Welcome, <%= account.name %></h1>
+    <div class="workspace-identity">
+      <p><%= account.email %> · +91 <%= account.mobile %></p>
+      <%- include('partials/inbox-link') %>
+    </div>
+    <div class="store-actions">
+      <a class="button primary" href="/shop">My shop <%- include('partials/arrow') %></a>
+      <a class="button outline" href="/shop#stall-pin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <%= vendor.publicPin ? 'Update stall pin' : 'Pinpoint my stall' %>
+      </a>
+      <a class="button outline" href="/products">Manage products</a>
+      <a class="button outline" href="/complaints/mine">My complaints</a>
+    </div>
+    <div class="workspace-grid">
+      <section class="form-panel">
+        <h2>Stall details</h2>
+        <p><%= vendor.published ? 'Changes to shared details appear in your listing while your registration is active.' : 'Your stall is private. Saving these details won’t publish it.' %></p>
+        <% if (saved) { %><p class="success" role="status">Stall details saved.</p><% } %>
+        <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+        <%- include('partials/stall-form', { action: '/profile' }) %>
+      </section>
+      <section class="registration-status">
+        <h2>Municipal registration</h2>
+        <% if (application && application.status !== 'draft') { %>
+          <p><%= workflow.statuses[application.status] %> · <%= application.reference %></p>
+          <a class="button primary" href="/applications/<%= application.reference %>">View application status</a>
+        <% } else if (application || !record) { %>
+          <p><%= application ? 'Your private draft is saved. Continue where you left off.' : 'Apply with your stall details and a sample document. You can save a draft before submitting.' %></p>
+          <a class="button primary" href="/applications/new"><%= application ? 'Continue draft' : 'Start an application' %></a>
+        <% } %>
+        <% if (record) { %>
+          <h3>Linked municipal record</h3>
+          <p role="status">Record <strong><%= record.reference %></strong> is linked to your account.</p>
+          <a href="/records/me">View registration and demo ID</a>
+          <% if (!application) { %>
+            <div class="record-actions">
+              <a class="button primary" href="/applications/new?type=renewal">Renew registration</a>
+              <a class="button outline" href="/applications/new?type=correction">Correct details</a>
+            </div>
+          <% } %>
+        <% } else { %>
+          <h3>Already registered?</h3>
+          <p>Verify the mobile number on your existing record with a one-time code.</p>
+          <a class="button outline" href="/records/link">Link an existing record</a>
+        <% } %>
+        <% if (completed.length) { %>
+          <h3>Past applications</h3>
+          <% for (const item of completed) { %>
+            <p><a href="/applications/<%= item.reference %>"><%= workflow.types[item.type] %> · <%= item.reference %></a><br><%= workflow.statuses[item.status] %></p>
+          <% } %>
+        <% } %>
+        <h3>Find a reference</h3>
+        <%- include('partials/lookup') %>
+        <a href="/#help">Help &amp; support</a>
+      </section>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

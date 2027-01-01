@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace record-page">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <section class="form-panel">
+      <p class="eyebrow">Registration support</p>
+      <h1><%= title %></h1>
+      <p>Codes can only go to the mobile number already on your record. Updating your account cannot change that number.</p>
+      <p>For an official record, contact the office that issued your registration. Ask how to verify your identity and update your number. Never share a one-time code with support.</p>
+      <% if (vendor.numberHelp.requestedAt) { %>
+        <p class="success" role="status">Your request is in the demo officer’s support queue. Your record is unchanged.</p>
+      <% } else if (canRequest) { %>
+        <p class="note">For help with a fictional record, share your account name and email with the demo officer. This will not link a record or change your number.</p>
+        <form class="stack" method="post" action="/records/support">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="button primary">Request help from the officer</button>
+        </form>
+      <% } %>
+      <a href="/records/link">Back to record linking</a>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

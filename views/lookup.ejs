@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace record-page">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <section class="form-panel">
+      <h1><%= title %></h1>
+      <p>Look up a submission or municipal registration linked to your account.</p>
+      <% if (missing) { %><p role="alert" class="problem">No matching reference was found for this account.</p><% } %>
+      <%- include('partials/lookup') %>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

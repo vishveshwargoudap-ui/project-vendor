@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace support-form">
+    <a href="<%= back %>">← <%= officer ? 'Complaint queue' : 'My complaints' %></a>
+    <section class="form-panel">
+      <p class="eyebrow">Private complaint · <%= status %></p>
+      <h1><%= item.topic %></h1>
+      <p><%= item.reference %></p>
+      <ol class="support-thread">
+        <li>
+          <strong><%= officer ? 'Vendor' : 'You' %></strong> · <%= date(item.createdAt) %>
+          <p><%= item.message %></p>
+        </li>
+        <% for (const reply of item.replies) { %>
+          <li class="<%= reply.role === 'officer' ? 'officer-message' : '' %>">
+            <strong><%= reply.role === account.role ? 'You' : reply.role === 'officer' ? 'Assigned officer' : 'Vendor' %><%= reply.resolution ? ' · Resolution' : '' %></strong> · <%= date(reply.at) %>
+            <p><%= reply.message %></p>
+          </li>
+        <% } %>
+      </ol>
+      <% if (item.status === 'resolved') { %>
+        <p class="success">Resolved on <%= date(item.resolvedAt) %>. This thread is closed.</p>
+      <% } else { %>
+        <% if (resolving) { %>
+          <h2>Resolve complaint</h2>
+          <p>Your resolution will be visible to the vendor. Sending it closes the conversation.</p>
+        <% } %>
+        <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+        <form class="stack" method="post" action="<%= threadPath %>/<%= resolving ? 'resolve' : 'reply' %>">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="version" value="<%= item.__v %>">
+          <div>
+            <label for="message"><%= resolving ? 'Resolution message' : 'Reply' %></label>
+            <textarea id="message" name="message" rows="4" maxlength="2000" required><%= message %></textarea>
+          </div>
+          <div class="decision-actions">
+            <button class="button primary"><%= resolving ? 'Send resolution and close' : 'Send reply' %></button>
+            <% if (officer) { %>
+              <a href="<%= resolving ? threadPath : threadPath + '/resolve' %>"><%= resolving ? 'Cancel' : 'Resolve complaint' %></a>
+            <% } %>
+          </div>
+        </form>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

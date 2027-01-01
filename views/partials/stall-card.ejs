@@ -1,0 +1,34 @@
+<article class="listing public-stall">
+  <h3>
+    <a href="<%= stall.url %>"><%= stall.shopName %>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </h3>
+  <%- include('stall-location', { stall }) %>
+  <% if (stall.distanceMeters !== undefined) { %>
+    <p class="stall-distance"><%= stall.distanceMeters < 1000 ? stall.distanceMeters + ' m' : (stall.distanceMeters / 1000).toFixed(1) + ' km' %> away</p>
+  <% } %>
+  <% if (stall.products.length) { %>
+    <dl>
+      <% for (const product of stall.products) { %>
+        <div>
+          <dt><%= product.name %>
+            <% if (product.category) { %><small><%= product.category %></small><% } %>
+          </dt>
+          <dd><%= product.priceLabel %> / <%= product.unit %></dd>
+        </div>
+      <% } %>
+    </dl>
+  <% } else { %>
+    <p class="no-products">No available products listed.</p>
+  <% } %>
+  <% if (stall.more || stall.landmark || stall.pin) { %>
+    <div class="stall-links">
+      <% if (stall.pin) { %>
+        <button type="button" class="show-pin" data-longitude="<%= stall.pin[0] %>" data-latitude="<%= stall.pin[1] %>" hidden>Show on map</button>
+      <% } %>
+      <% if (stall.more) { %><a href="<%= stall.url %>">All products</a><% } %>
+      <%- include('directions', { stall }) %>
+    </div>
+  <% } %>
+</article>

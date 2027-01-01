@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page scheme-page">
+  <a class="back" href="/admin">← Officer workspace</a>
+  <h1>Schemes &amp; announcements</h1>
+  <p>New entries start as drafts. Publishing adds them to the public page. Archiving removes them immediately.</p>
+  <div class="store-actions">
+    <a class="button primary" href="/admin/schemes/new">New scheme or announcement</a>
+    <a href="/schemes">View public page</a>
+  </div>
+  <div class="scheme-grid">
+    <% for (const item of entries) { %>
+      <%- include('partials/scheme-card', { item, manage: true }) %>
+    <% } %>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<% if (!valid) { %>
+  <p class="note" role="alert">Use up to 60 characters and choose filters from the lists. <a href="/vendors">Reset filters</a> to return to the first page.</p>
+<% } else if (!matches.length) { %>
+  <section class="directory-empty">
+    <% if (total) { %>
+      <h2>This results page is empty.</h2>
+      <p>Some listings may have changed since your last visit.</p>
+      <a class="button outline" data-page="1" href="<%= pageUrl(1) %>">Return to the first page</a>
+    <% } else { %>
+      <h2>No stalls found.</h2>
+      <p><%= radius ? 'Try a larger distance or search by area to include stalls without a public pin.' : 'Try a shorter search, choose another area or check back when more products are available.' %></p>
+      <a class="button outline" href="/vendors">Reset filters</a>
+    <% } %>
+  </section>
+<% } else { %>
+  <h2><%= total %> <%= total === 1 ? 'stall' : 'stalls' %> found</h2>
+  <div class="cards">
+    <% for (const stall of matches) { %>
+      <%- include('stall-card', { stall }) %>
+    <% } %>
+  </div>
+  <% if (pages > 1) { %>
+    <nav class="directory-pages" aria-label="Search results pages">
+      <% if (current > 1) { %><a data-page="<%= current - 1 %>" rel="prev" href="<%= pageUrl(current - 1) %>">← Previous</a><% } %>
+      <span>Page <%= current %> of <%= pages %></span>
+      <% if (current < pages) { %><a data-page="<%= current + 1 %>" rel="next" href="<%= pageUrl(current + 1) %>">Next →</a><% } %>
+    </nav>
+  <% } %>
+<% } %>

@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary">
+  <a class="back" href="/">← Back to home</a>
+  <article class="paper">
+    <p class="eyebrow">Vendor guide</p>
+    <h1><%= title %></h1>
+    <p class="lead"><%= intro %></p>
+    <ol class="steps">
+      <% for (const step of steps) { %><li><%= step %></li><% } %>
+    </ol>
+    <p class="note"><%= note %></p>
+    <a class="button primary" href="/login">Vendor sign in</a>
+    <a href="/#help">Help &amp; support</a>
+  </article>
+</main>
+<%- include('partials/footer') %>

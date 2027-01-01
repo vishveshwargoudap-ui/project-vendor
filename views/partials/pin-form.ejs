@@ -1,0 +1,39 @@
+<section class="form-panel pin-panel" id="stall-pin">
+  <h2>Pinpoint your stall</h2>
+  <% if (pinMessage) { %><p class="success" role="status"><%= pinMessage %></p><% } %>
+  <p>At your stall, use your current location. You can also tap the map and drag the pin to the exact spot.</p>
+  <% if (!vendor.showLandmark) { %>
+    <p class="note">Location sharing is off. Enable the landmark, area and pin in Stall details to show this pin when published.</p>
+  <% } %>
+  <button type="button" class="button outline" id="locate-stall" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
+    Use my current location
+  </button>
+  <p id="pin-status" role="status">Check the pin before confirming. Keep your home address private.</p>
+  <div id="pin-map" class="stall-map" role="region" aria-label="Choose the public stall location"></div>
+  <p class="tile-notice" hidden>Map tiles are unavailable. You can still enter coordinates below.</p>
+  <form class="stack pin-form" method="post" action="/shop/pin">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="pin-fields">
+      <div>
+        <label for="latitude">Latitude</label>
+        <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" required
+               value="<%= vendor.publicPin?.coordinates[1] ?? '' %>" placeholder="12.92928">
+      </div>
+      <div>
+        <label for="longitude">Longitude</label>
+        <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" required
+               value="<%= vendor.publicPin?.coordinates[0] ?? '' %>" placeholder="77.58325">
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" name="confirmPin" value="yes" required>
+      I confirm this is my stall and agree to share this precise pin when my shop and location are public.</label>
+    <button class="button primary">Confirm stall pin</button>
+  </form>
+  <% if (vendor.publicPin) { %>
+    <form action="/shop/pin/remove" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="button outline">Remove pin</button>
+    </form>
+  <% } %>
+</section>

@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace application store">
+    <a href="/products">← My products</a>
+    <h1><%= title %></h1>
+    <form class="form-panel stack product-form" method="post" action="<%= product ? '/products/' + product.id + '/edit' : '/products' %>" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <% if (product) { %><input type="hidden" name="version" value="<%= product.__v %>"><% } %>
+      <% if (Object.keys(errors).length) { %>
+        <div class="problem store-message" role="alert">
+          <% for (const message of Object.values(errors)) { %><p><%= message %></p><% } %>
+          <p>If you chose a new photo, reselect it before saving.</p>
+        </div>
+      <% } %>
+      <div>
+        <label for="name">Product name</label>
+        <input id="name" name="name" value="<%= fields.name %>" required maxlength="100" placeholder="Mangoes">
+      </div>
+      <div>
+        <label for="category">Product category (optional)</label>
+        <select id="category" name="category">
+          <option value="">No category</option>
+          <% for (const category of categories) { %>
+            <option <%= fields.category === category ? 'selected' : '' %>><%= category %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="stall-fields">
+        <div>
+          <label for="price">Price in rupees (₹)</label>
+          <input type="number" id="price" name="price" required inputmode="decimal" min="0.01" max="999999.99" step="0.01" placeholder="120.00" value="<%= fields.price %>">
+        </div>
+        <div>
+          <label for="unit">Selling unit</label>
+          <select id="unit" name="unit" required>
+            <% for (const unit of units) { %>
+              <option value="<%= unit %>" <%= unit === fields.unit ? 'selected' : '' %>><%= unit %></option>
+            <% } %>
+          </select>
+        </div>
+        <div>
+          <label for="stock">Stock in selling units (optional)</label>
+          <input type="number" id="stock" name="stock" inputmode="numeric" min="0" max="999999" step="1" placeholder="Not tracked" value="<%= fields.stock %>" aria-describedby="stock-help">
+        </div>
+        <div>
+          <label for="available">Availability</label>
+          <select id="available" name="available">
+            <option value="true" <%= fields.available ? 'selected' : '' %>>Available</option>
+            <option value="false" <%= !fields.available ? 'selected' : '' %>>Unavailable</option>
+          </select>
+        </div>
+      </div>
+      <p id="stock-help">Zero stock makes this product unavailable. Leave stock blank if you only want to set availability.</p>
+      <div>
+        <label for="visible">Directory visibility</label>
+        <select id="visible" name="visible">
+          <option value="true" <%= fields.visible ? 'selected' : '' %>>Show when available and shop is published</option>
+          <option value="false" <%= !fields.visible ? 'selected' : '' %>>Keep private</option>
+        </select>
+      </div>
+      <div>
+        <label for="photo">Product photo (optional)</label>
+        <% if (product?.photoKey) { %>
+          <img class="product-image" src="/product-photos/<%= product.photoKey %>" alt="Current photo of <%= product.name %>">
+          <label class="check"><input type="checkbox" name="removePhoto" value="yes"> Remove current photo</label>
+        <% } %>
+        <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+        <p id="photo-help">Choose one JPEG, PNG or WebP up to 2 MiB and 16 megapixels. Use a product photo only. Never upload an ID.</p>
+      </div>
+      <label class="check"><input type="checkbox" name="photoPublic" value="yes" <%= fields.photoPublic ? 'checked' : '' %>> Make this photo public only while the product is listed in the directory.</label>
+      <div class="application-actions">
+        <a href="/products">Cancel</a>
+        <button class="button primary"><%= product ? 'Save changes' : 'Add product' %></button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('partials/footer') %>

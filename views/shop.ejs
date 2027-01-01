@@ -1,0 +1,28 @@
+<%- include('partials/header', { maps: true }) %>
+<main id="main" class="account-page">
+  <div class="wrap workspace store">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <h1>My shop</h1>
+    <p>Choose which details customers can see and <a href="#stall-pin">pinpoint your stall on the map</a>. Saved changes take effect immediately on a published stall.</p>
+    <div class="workspace-grid">
+      <section class="form-panel">
+        <h2>Stall details</h2>
+        <% if (saved) { %><p class="success" role="status">Stall details saved.</p><% } %>
+        <%- include('partials/stall-form', { action: '/shop' }) %>
+      </section>
+      <div class="shop-tools">
+        <section class="registration-status">
+          <h2><%= count %> <%= count === 1 ? 'product' : 'products' %></h2>
+          <p>Set prices, selling units and availability for your stall.</p>
+          <div class="store-actions">
+            <a class="button primary" href="/products/new">Add product</a>
+            <a class="button outline" href="/products">Manage products</a>
+          </div>
+          <%- include('partials/publication', { preview: false }) %>
+        </section>
+        <%- include('partials/pin-form') %>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

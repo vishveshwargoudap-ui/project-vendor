@@ -1,0 +1,33 @@
+<% const live = !restricted && eligible && vendor.published && vendor.publicationConsentAt && vendor.publicId && vendor.shopName; %>
+<div class="publication">
+  <h3><%= live ? 'Published in Find vendors' : 'Hidden from Find vendors' %></h3>
+  <% if (live) { %>
+    <a href="/vendors/<%= vendor.publicId %>">View public stall</a>
+  <% } else if (restricted) { %>
+    <p>An officer has hidden this listing. <a href="/complaints/new">Request a review</a>.</p>
+  <% } else if (!eligible) { %>
+    <p>An active, unexpired municipal registration is required to publish.</p>
+    <% if (vendor.published && vendor.publicationConsentAt) { %>
+      <p>Your listing will return when your registration is active again. Choose Hide shop to withdraw consent.</p>
+    <% } %>
+  <% } else if (!vendor.shopName) { %>
+    <p>Save a stall name to enable publication.</p>
+  <% } %>
+  <% if (!preview) { %>
+    <p><%= !restricted && !vendor.published && eligible && vendor.shopName ? 'Open the private preview to review your details and publish.' : 'Check how your saved details look to customers.' %></p>
+    <a class="button outline" href="/shop/preview">Preview shop</a>
+  <% } %>
+  <% if (vendor.published) { %>
+    <form class="stack" method="post" action="/shop/hide">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="button primary">Hide shop</button>
+    </form>
+  <% } else if (preview && eligible && !restricted && vendor.shopName) { %>
+    <form class="stack" method="post" action="/shop/publish">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="check"><input type="checkbox" name="consent" value="yes" required>
+        I consent to publishing my stall name, selected hours, shared landmark, area and confirmed pin, visible products and chosen photos. Saved changes to these details will also be public.</label>
+      <button class="button primary">Publish shop</button>
+    </form>
+  <% } %>
+</div>

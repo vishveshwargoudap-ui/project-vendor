@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary">
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <% if (page === 'products' || page === 'shop') { %>
+    <a href="/<%= page %>">Back to <%= page %></a>
+  <% } else if (page === 'schemes') { %>
+    <a href="/admin/schemes">Back to schemes and announcements</a>
+  <% } else if (page === 'reports') { %>
+    <a href="/admin/reports">Back to listing reports</a>
+  <% } else if (page === 'help') { %>
+    <a href="/help">Back to support</a>
+  <% } else if (page === 'admin') { %>
+    <a href="/admin/applications">Back to applications</a>
+  <% } else if (page === 'application') { %>
+    <a href="/applications/new">Return to application</a>
+  <% } else { %>
+    <a href="/">Back to home</a>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

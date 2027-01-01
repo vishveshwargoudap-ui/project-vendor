@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page scheme-page">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Schemes &amp; announcements</h1>
+  <p class="lead">These examples are for the college demo. Check the source for details.</p>
+  <% if (account?.role === 'officer') { %><a href="/admin/schemes">Manage schemes and announcements</a><% } %>
+  <% if (!entries.length) { %>
+    <p class="note">No schemes or announcements are published yet.</p>
+  <% } %>
+  <div class="scheme-grid">
+    <% for (const item of entries) { %>
+      <%- include('partials/scheme-card', { item, manage: false }) %>
+    <% } %>
+  </div>
+</main>
+<%- include('partials/footer') %>

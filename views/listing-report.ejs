@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace support-form">
+    <a href="<%= stall.url %>">← Back to stall</a>
+    <section class="form-panel">
+      <p class="eyebrow">Public directory</p>
+      <h1>Report a listing</h1>
+      <p>Tell an officer what looks wrong with <strong><%= stall.shopName %></strong>. An officer will review your report before taking action.</p>
+      <p>Leave out contact details, documents and registration numbers. For a private reply, <a href="/complaints/new">submit a vendor complaint</a>.</p>
+      <% if (error) { %><p role="alert" class="problem"><%= error %></p><% } %>
+      <form class="stack" action="<%= stall.url %>/report" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div hidden><label for="website">Leave blank</label><input id="website" name="website" autocomplete="off" tabindex="-1"></div>
+        <div>
+          <label for="topic">Issue</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose an issue</option>
+            <% for (const option of topics) { %>
+              <option <%= topic === option ? 'selected' : '' %>><%= option %></option>
+            <% } %>
+          </select>
+        </div>
+        <div>
+          <label for="message">What did you notice?</label>
+          <textarea id="message" name="message" maxlength="1000" rows="5" required><%= message %></textarea>
+        </div>
+        <button class="button primary">Submit report</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

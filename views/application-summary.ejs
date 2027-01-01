@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+<% const review = mode === 'review';
+   const officer = account.role === 'officer';
+   const changing = application.status === 'changes_requested'; %>
+<main id="main" class="account-page">
+  <div class="wrap workspace application">
+    <a href="<%= officer ? '/admin/applications' : '/dashboard' %>">← <%= officer ? 'Applications' : 'My workspace' %></a>
+    <p class="eyebrow"><%= review ? 'Step 2 of 2 · Review' : workflow.statuses[application.status] %></p>
+    <h1><%= title %></h1>
+    <p><%= workflow.types[application.type] %><% if (application.registrationNumber) { %> · Registration <strong><%= application.registrationNumber %></strong><% } %></p>
+    <% if (!review) { %>
+      <div class="registration-status receipt">
+        <h2>Reference <%= application.reference %></h2>
+        <p>Submitted on <%= application.submittedAt.toLocaleString('en-IN', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) %> IST. This is a college demo.</p>
+        <% if (changing && !officer) { %>
+          <a class="button primary" href="/applications/new">Edit and resubmit</a>
+        <% } else if (application.status === 'approved' && !officer) { %>
+          <a class="button primary" href="/records/me">View registration and demo ID</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <p>Draft saved. Check every detail before submitting. You can’t edit a pending application.</p>
+    <% } %>
+    <div class="form-panel stack">
+      <% if (error) { %><p role="alert" class="problem"><%= error %></p><% } %>
+      <% if (!review) { %>
+        <section class="application-section">
+          <h2>Status timeline</h2>
+          <ol class="decision-log">
+            <% for (const entry of application.timeline()) { %>
+              <li>
+                <strong><%= entry.status === 'pending' ? (entry.previousStatus === 'draft' ? 'Submitted' : 'Resubmitted') : workflow.statuses[entry.status] %></strong>
+                <% if (entry.reviewerName) { %> · <%= entry.reviewerName %><% } %>
+                <p><time datetime="<%= entry.at.toISOString() %>"><%= entry.at.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) %> IST</time></p>
+                <% if (entry.reason) { %><p class="decision-reason"><strong>Officer feedback</strong><br><%= entry.reason %></p><% } %>
+              </li>
+            <% } %>
+          </ol>
+        </section>
+      <% } %>
+      <% if (changing && officer) { %>
+        <p class="note">Waiting for the vendor to resubmit. Edited details and documents will be available after resubmission.</p>
+      <% } else { %>
+      <%- include('partials/applicant') %>
+      <section class="application-section">
+        <h2>Stall details</h2>
+        <dl class="facts">
+          <dt>Stall name</dt><dd><%= application.shopName || 'Not provided' %></dd>
+          <dt>Trade</dt><dd><%= application.trade %></dd>
+          <dt>Ward</dt><dd><%= application.ward %></dd>
+          <dt>Stall location</dt><dd><%= application.location %></dd>
+        </dl>
+      </section>
+      <section class="application-section">
+        <h2>Documents</h2>
+        <%- include('partials/documents', { editable: false }) %>
+      </section>
+      <% } %>
+      <% if (review) { %>
+        <form method="post" action="/applications" class="application-section">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="version" value="<%= application.__v %>">
+          <input type="hidden" name="applicationId" value="<%= application.id %>">
+          <label class="check"><input type="checkbox" name="consent" value="yes" required>
+            I confirm that these are fictional details and consent to sharing the application and documents with assigned reviewers.</label>
+          <div class="application-actions">
+            <a href="/applications/new">Edit details</a>
+            <button class="button primary"><%= changing ? 'Resubmit application' : 'Submit application' %></button>
+          </div>
+        </form>
+      <% } else if (mode === 'officer' && ['pending', 'approving'].includes(application.status)) { %>
+        <form class="application-section stack decision" method="post" action="/admin/applications/<%= application.reference %>/decision">
+          <h2>Review decision</h2>
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="version" value="<%= application.__v %>">
+          <% if (application.status === 'approving') { %>
+            <p>Approval started. Resume to finish recording the decision.</p>
+            <button class="button primary" name="decision" value="approve">Resume approval</button>
+          <% } else { %>
+            <% if (linked) { %>
+              <p class="note">This vendor has already linked a municipal record. Request changes so they can resubmit as a renewal or correction.</p>
+            <% } %>
+            <div>
+              <label for="reason">Reason for the vendor</label>
+              <textarea id="reason" name="reason" rows="3" maxlength="1000" aria-describedby="reason-help"></textarea>
+              <p id="reason-help">Required for a change request or rejection. The vendor can read this message.</p>
+            </div>
+            <div class="decision-actions">
+              <button class="button outline" name="decision" value="request_changes">Request changes</button>
+              <button class="button outline reject" name="decision" value="reject">Reject</button>
+              <% if (!linked) { %><button class="button primary" name="decision" value="approve">Approve</button><% } %>
+            </div>
+          <% } %>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

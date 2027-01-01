@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Help &amp; support</h1>
+  <% if (reported) { %>
+    <p class="note success" role="status">Report received. An officer will review the listing before taking any action.</p>
+  <% } %>
+  <div class="workspace-grid">
+    <section class="registration-status">
+      <p class="eyebrow">Private support</p>
+      <% if (account?.role === 'officer') { %>
+        <h2>Review complaints</h2>
+        <p>Open your assigned conversations, reply to vendors or claim a new complaint.</p>
+        <a class="button primary" href="/admin/complaints">Manage complaints</a>
+      <% } else { %>
+        <h2>Get help from an officer</h2>
+        <p>Ask about your application, registration or shop. Only you and the assigned officer can read your conversation.</p>
+        <% if (!account) { %><p>Sign in as a vendor to use private support.</p><% } %>
+        <div class="store-actions">
+          <a class="button primary" href="/complaints/new">New complaint</a>
+          <a href="/complaints/mine">My complaints</a>
+        </div>
+      <% } %>
+    </section>
+    <section class="form-panel">
+      <p class="eyebrow">Public directory</p>
+      <h2>Report a listing</h2>
+      <p>Open a stall in Find vendors and choose <strong>Report this listing</strong>. You can flag wrong details, a misplaced pin or spam without signing in.</p>
+      <p>An officer checks each report before deciding whether to hide the listing.</p>
+      <div class="store-actions">
+        <a class="button outline" href="/vendors">Find vendors</a>
+        <% if (account?.role === 'officer') { %><a href="/admin/reports">Listing reports</a><% } %>
+      </div>
+    </section>
+  </div>
+  <h2>More help</h2>
+  <div class="store-actions">
+    <a href="/#help">Common questions</a>
+    <a href="/track">Track an application</a>
+    <a href="/records/support">Changed mobile number</a>
+  </div>
+</main>
+<%- include('partials/footer') %>

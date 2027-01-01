@@ -1,0 +1,57 @@
+<%- include('partials/header', { maps: true }) %>
+<main id="main" class="wrap secondary directory">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Find vendors</h1>
+  <p class="lead">Explore Bengaluru stalls by shop, product or category.</p>
+  <form action="/vendors" method="get" role="search" class="filters">
+    <div>
+      <label for="query">Shop, product or category</label>
+      <input id="query" name="q" type="search" maxlength="60" value="<%= q %>" placeholder="Try mango or flowers">
+    </div>
+    <div>
+      <label for="area">Area</label>
+      <select id="area" name="area">
+        <option value="">All areas</option>
+        <% for (const item of areas) { %>
+          <option <%= area === item ? 'selected' : '' %>><%= item %></option>
+        <% } %>
+      </select>
+    </div>
+    <div>
+      <label for="availability">Availability</label>
+      <select id="availability" name="availability">
+        <option value="">All stalls</option>
+        <option value="available" <%= availability === 'available' ? 'selected' : '' %>>With available products</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="button primary" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        Search
+      </button>
+      <a href="/vendors">Clear filters</a>
+    </div>
+    <div class="nearby-tools" hidden>
+      <button class="button outline" id="locate" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
+        <span>Use my location</span>
+      </button>
+      <label for="radius">Within</label>
+      <select id="radius">
+        <% for (const km of radii) { %><option value="<%= km %>" <%= km === 5 ? 'selected' : '' %>><%= km %> km</option><% } %>
+      </select>
+      <p id="location-status" role="status">Optional. Your location is used for nearby searches and never saved.</p>
+    </div>
+  </form>
+  <div class="directory-body">
+    <aside class="directory-map-panel" hidden>
+      <div id="vendor-map" class="stall-map" role="region" aria-label="Stalls on this page"></div>
+      <p class="tile-notice" hidden>Map tiles are unavailable. Use the stall list or search by area.</p>
+      <p id="pin-summary"></p>
+    </aside>
+    <div id="vendor-results" aria-live="polite">
+      <%- include('partials/vendor-results') %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

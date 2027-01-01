@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary queue">
+  <a href="/admin">← Officer workspace</a>
+  <h1>Applications</h1>
+  <p>Your assigned applications and unassigned submissions. Assign a submission before opening its documents.</p>
+  <%- include('partials/status-counts') %>
+  <form action="/admin/applications" method="get" class="queue-filters stack">
+    <% const filters = [
+      ['status', 'Status', workflow.statuses],
+      ['type', 'Type', workflow.types],
+      ['ward', 'Ward', Object.fromEntries(workflow.wards.map(ward => [ward, ward]))],
+      ['assignment', 'Assignment', { mine: 'Assigned to me', unassigned: 'Unassigned' }]
+    ]; %>
+    <% for (const [key, label, options] of filters) { %>
+      <div>
+        <label for="<%= key %>"><%= label %></label>
+        <select id="<%= key %>" name="<%= key %>">
+          <option value="">All</option>
+          <% for (const [value, text] of Object.entries(options)) { %>
+            <option value="<%= value %>" <%= query[key] === value ? 'selected' : '' %>><%= text %></option>
+          <% } %>
+        </select>
+      </div>
+    <% } %>
+    <button class="button primary">Filter</button>
+    <a href="/admin/applications">Clear</a>
+  </form>
+  <h2><%= applications.length %> <%= applications.length === 1 ? 'application' : 'applications' %></h2>
+  <% if (!applications.length) { %><p class="note">No applications match these filters.</p><% } %>
+  <% for (const item of applications) { %>
+    <% const assigned = item.reviewerIds.length > 0; %>
+    <article class="queue-item listing">
+      <div>
+        <p class="eyebrow"><%= workflow.statuses[item.status] %></p>
+        <h3><%= assigned ? item.personal.name : 'Unassigned' %> · <%= workflow.types[item.type] %></h3>
+        <p><%= item.reference %> · <%= item.submittedAt.toLocaleDateString('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }) %></p>
+        <% if (item.status !== 'changes_requested') { %><p><%= item.trade %> · <%= item.ward %></p><% } %>
+        <% if (assigned) { %>
+          <%- include('partials/review-link', { item }) %>
+        <% } %>
+      </div>
+      <% if (item.status === 'pending' && (!assigned || reviewers.length > 1)) { %>
+        <form class="stack assignment" method="post" action="/admin/applications/<%= item.reference %>/assign">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="version" value="<%= item.__v %>">
+          <div>
+            <label for="reviewer-<%= item.id %>"><%= assigned ? 'Transfer review to' : 'Assign reviewer' %></label>
+            <select name="reviewerId" id="reviewer-<%= item.id %>" required>
+              <% if (assigned) { %><option value="">Choose an officer</option><% } %>
+              <% for (const officer of reviewers) { %>
+                <% const me = officer._id.equals(account._id); %>
+                <% if (!assigned || !me) { %>
+                  <option value="<%= officer._id %>" <%= me ? 'selected' : '' %>><%= me ? 'Myself' : officer.name + ' · ' + officer.email %></option>
+                <% } %>
+              <% } %>
+            </select>
+          </div>
+          <button class="button outline"><%= assigned ? 'Transfer' : 'Assign' %></button>
+        </form>
+      <% } %>
+    </article>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

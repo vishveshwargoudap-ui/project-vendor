@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace support-form">
+    <a href="/admin/reports">← Listing reports</a>
+    <section class="form-panel">
+      <p class="eyebrow"><%= statuses[report.status] %></p>
+      <h1><%= report.shopName %></h1>
+      <p><%= report.reference %> · <%= date(report.createdAt) %></p>
+      <div class="support-thread">
+        <div>
+          <strong><%= report.topic %></strong>
+          <p><%= report.message %></p>
+        </div>
+        <% for (const action of [report.review, report.restoration]) { %>
+          <% if (action) { %>
+            <div class="officer-message">
+              <strong><%= action === report.restoration ? 'Restriction lifted' : report.status === 'dismissed' ? 'Dismissed' : 'Listing hidden' %></strong> · <%= date(action.at) %>
+              <p><%= action.reason %></p>
+            </div>
+          <% } %>
+        <% } %>
+      </div>
+      <% if (stall) { %>
+        <a href="<%= stall.url %>" target="_blank" rel="noopener">Check the current public listing ↗</a>
+      <% } else { %>
+        <p>The stall is currently unavailable in the directory.</p>
+      <% } %>
+      <% if (['pending', 'hidden'].includes(report.status)) { %>
+        <% const restoring = report.status === 'hidden'; %>
+        <% if (restoring) { %>
+          <p>Lifting the restriction allows the stall to return only if the vendor has published it and its registration is active.</p>
+        <% } %>
+        <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+        <form class="stack" action="/admin/reports/<%= report.reference %>/review" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <% if (restoring) { %>
+            <input type="hidden" name="decision" value="restore">
+          <% } else { %>
+            <div>
+              <label for="decision">Review decision</label>
+              <select name="decision" id="decision" required>
+                <option value="">Choose a decision</option>
+                <option value="dismiss">Dismiss report</option>
+                <% if (stall) { %><option value="hide">Hide listing from the directory</option><% } %>
+              </select>
+            </div>
+          <% } %>
+          <div>
+            <label for="reason">Reason for the decision</label>
+            <textarea id="reason" name="reason" rows="4" maxlength="1000" required></textarea>
+          </div>
+          <button class="button primary"><%= restoring ? 'Lift restriction' : 'Confirm decision' %></button>
+        </form>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

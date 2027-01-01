@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page inbox">
+  <a class="back" href="<%= account.role === 'officer' ? '/admin' : '/dashboard' %>">← My workspace</a>
+  <h1>Notifications</h1>
+  <% if (!notices.length) { %>
+    <p class="note">You have no notifications yet.</p>
+  <% } else { %>
+    <p><%= notices.filter(item => !item.readAt).length %> unread · Only you can see these updates.</p>
+  <% } %>
+  <% for (const notice of notices) { %>
+    <article class="queue-item listing <%= notice.readAt ? '' : 'unread-notice' %>">
+      <div>
+        <p><strong><%= notice.readAt ? 'Read' : 'Unread' %></strong> · <time datetime="<%= notice.at.toISOString() %>"><%= date(notice.at) %></time></p>
+        <h2><%= notice.title %></h2>
+        <a href="<%= notice.href %>"><%= notice.reference %> →</a>
+      </div>
+      <% if (!notice.readAt) { %>
+        <form method="post" action="/notifications/<%= notice._id %>/read">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="button outline">Mark as read</button>
+        </form>
+      <% } %>
+    </article>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

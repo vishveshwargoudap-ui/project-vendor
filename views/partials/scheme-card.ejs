@@ -1,0 +1,27 @@
+<article class="listing scheme-card">
+  <div class="queue-heading">
+    <p class="eyebrow">Example <%= types[item.type].toLowerCase() %></p>
+    <% if (manage) { %>
+      <span class="stock-label <%= item.status === 'published' ? 'available' : '' %>"><%= statuses[item.status] %></span>
+    <% } %>
+  </div>
+  <h2><%= item.title %></h2>
+  <p class="scheme-summary"><%= item.summary %></p>
+  <div class="scheme-meta">
+    <p>Last reviewed <time datetime="<%= item.lastReviewed %>"><%= formatDay(item.lastReviewed) %></time></p>
+    <a href="<%= item.sourceUrl %>" target="_blank" rel="noopener noreferrer">View source ↗</a>
+  </div>
+  <% if (manage) { %>
+    <div class="store-actions">
+      <a href="/admin/schemes/<%= item._id %>/edit">Edit</a>
+      <% for (const action of ['publish', 'archive']) { %>
+        <% if ((action === 'publish' && item.status === 'published') || (action === 'archive' && item.status === 'archived')) continue; %>
+        <form method="post" action="/admin/schemes/<%= item._id %>/<%= action %>">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="version" value="<%= item.__v %>">
+          <button class="button <%= action === 'publish' ? 'primary' : 'outline' %>"><%= action === 'publish' ? 'Publish' : 'Archive' %></button>
+        </form>
+      <% } %>
+    </div>
+  <% } %>
+</article>

@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace store">
+    <div class="store-actions">
+      <a href="/shop">← My shop</a>
+      <a href="/products">Manage products</a>
+    </div>
+    <%- include('partials/stall', { preview: true }) %>
+    <div class="form-panel publish-panel">
+      <p>Only available products marked for the directory appear here. Stock counts and private photos stay hidden.</p>
+      <%- include('partials/publication', { preview: true }) %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

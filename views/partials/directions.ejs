@@ -1,0 +1,7 @@
+<% if (stall.pin || (stall.landmark && !stall.landmark.includes('[private]'))) { %>
+  <% const destination = stall.pin ? [stall.pin[1], stall.pin[0]].join(',') : [stall.landmark, stall.area, 'Bengaluru'].filter(Boolean).join(', '); %>
+  <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(destination) %>" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12Z"/><path d="M9 15v-4h6m-2-2 2 2-2 2"/></svg>
+    Directions
+  </a>
+<% } %>

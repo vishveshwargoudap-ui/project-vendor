@@ -1,0 +1,9 @@
+<nav class="status-counts" aria-label="Application counts">
+  <% for (const [key, label] of Object.entries(workflow.statuses)) { %>
+    <% if (key !== 'approving' || totals[key]) { %>
+      <a href="/admin/applications?status=<%= key %>" class="count-<%= key %>">
+        <span><%= label %></span><strong><%= totals[key] || 0 %></strong>
+      </a>
+    <% } %>
+  <% } %>
+</nav>

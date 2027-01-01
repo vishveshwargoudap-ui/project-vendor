@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace application">
+    <a href="/dashboard">← Vendor dashboard</a>
+    <p class="eyebrow">Step 1 of 2 · Details</p>
+    <h1><%= title %></h1>
+    <p>Check your account details and tell us about your stall. You can save an incomplete draft.</p>
+    <form class="form-panel stack" method="post" enctype="multipart/form-data" action="/applications/review">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="version" value="<%= application.__v ?? -1 %>">
+      <input type="hidden" name="applicationId" value="<%= application.isNew ? '' : application.id %>">
+      <% if (application.status === 'changes_requested') { %>
+        <p class="note"><strong>Changes requested</strong><br><%= application.history.at(-1).reason %></p>
+      <% } %>
+      <% if (record) { %>
+        <p class="note">Your current registration stays unchanged during review. An approved renewal adds 365 days from the later of approval or expiry. A correction keeps the current expiry.</p>
+        <div>
+          <label for="type">Application for record <%= record.reference %></label>
+          <select name="type" id="type" required>
+            <% for (const type of ['correction', 'renewal']) { %>
+              <option value="<%= type %>" <%= application.type === type ? 'selected' : '' %>><%= workflow.types[type] %></option>
+            <% } %>
+          </select>
+        </div>
+      <% } %>
+      <% if (saved) { %><p class="success" role="status">Draft saved. You can return from your dashboard.</p><% } %>
+      <% if (Object.keys(errors).length) { %>
+        <p class="problem" role="alert">Changes weren’t saved. Check the highlighted fields and reselect any new files.</p>
+      <% } %>
+      <%- include('partials/applicant') %>
+      <section class="application-section">
+        <h2>Stall details</h2>
+        <div class="stall-fields">
+          <div class="wide">
+            <label for="shopName">Stall name (optional)</label>
+            <input id="shopName" name="shopName" maxlength="100" value="<%= application.shopName %>" <%- errors.shopName ? 'aria-invalid="true"' : '' %>>
+            <% if (errors.shopName) { %><span class="field-error"><%= errors.shopName %></span><% } %>
+          </div>
+          <% for (const [field, label, options] of [['trade', 'Trade', trades], ['ward', 'Ward', wards]]) { %>
+            <div>
+              <label for="<%= field %>"><%= label %></label>
+              <select name="<%= field %>" id="<%= field %>" required <%- errors[field] ? 'aria-invalid="true"' : '' %>>
+                <option value="">Choose a <%= field %></option>
+                <% for (const option of options) { %>
+                  <option <%= application[field] === option ? 'selected' : '' %>><%= option %></option>
+                <% } %>
+              </select>
+              <% if (errors[field]) { %><span class="field-error"><%= errors[field] %></span><% } %>
+            </div>
+          <% } %>
+          <div class="wide">
+            <label for="location">Stall location</label>
+            <input id="location" name="location" required minlength="3" maxlength="140" placeholder="e.g. Near the market clock" value="<%= application.location %>" <%- errors.location ? 'aria-invalid="true"' : '' %>>
+            <% if (errors.location) { %><span class="field-error"><%= errors.location %></span><% } %>
+          </div>
+        </div>
+      </section>
+      <section class="application-section">
+        <h2>Documents</h2>
+        <p id="file-help">Attach 1–3 fictional samples only. Use PDF, JPEG or PNG files up to 2 MiB each. Images can be up to 16 megapixels. Never upload a real ID.</p>
+        <%- include('partials/documents', { editable: true }) %>
+        <label for="documents">Add sample documents</label>
+        <input type="file" id="documents" name="documents" multiple accept=".pdf,.png,.jpg,.jpeg" aria-describedby="file-help" <%- errors.documents ? 'aria-invalid="true"' : '' %>>
+        <% if (errors.documents) { %><span class="field-error"><%= errors.documents %></span><% } %>
+      </section>
+      <div class="application-actions">
+        <button class="button outline" formaction="/applications/draft" formnovalidate>Save draft</button>
+        <button class="button primary">Review application <%- include('partials/arrow') %></button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace support-form">
+    <a href="/admin/schemes">← Schemes &amp; announcements</a>
+    <section class="form-panel">
+      <p class="eyebrow"><%= item ? statuses[item.status] : 'Officer workspace' %></p>
+      <h1><%= title %></h1>
+      <p>Each entry is labelled as an example. Summarise the source and leave out unverified eligibility rules or payment promises.</p>
+      <% if (item?.status === 'published') { %>
+        <p class="note">Saving changes updates the public page immediately.</p>
+      <% } %>
+      <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+      <form class="stack" action="<%= item ? '/admin/schemes/' + item._id + '/edit' : '/admin/schemes' %>" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% if (item) { %><input type="hidden" name="version" value="<%= item.__v %>"><% } %>
+        <div>
+          <label for="type">Entry type</label>
+          <select id="type" name="type" required>
+            <% for (const [key, label] of Object.entries(types)) { %>
+              <option value="<%= key %>" <%= fields.type === key ? 'selected' : '' %>><%= label %></option>
+            <% } %>
+          </select>
+        </div>
+        <div>
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="140" value="<%= fields.title %>" required>
+        </div>
+        <div>
+          <label for="summary">Summary</label>
+          <textarea id="summary" name="summary" maxlength="1200" rows="5" required><%= fields.summary %></textarea>
+        </div>
+        <div>
+          <label for="sourceUrl">Source link</label>
+          <input id="sourceUrl" name="sourceUrl" inputmode="url" maxlength="1024" placeholder="https://…" value="<%= fields.sourceUrl %>" required>
+          <p>Use a public HTTP or HTTPS page, or a demo page such as /help or /vendors.</p>
+        </div>
+        <div>
+          <label for="lastReviewed">Last reviewed</label>
+          <input id="lastReviewed" name="lastReviewed" type="date" value="<%= fields.lastReviewed %>" max="<%= today %>" required>
+        </div>
+        <button class="button primary"><%= item ? 'Save changes' : 'Save draft' %></button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

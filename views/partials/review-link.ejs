@@ -1,0 +1,7 @@
+<% const image = item.status !== 'changes_requested' && item.documents.find(doc => ['jpeg', 'png'].includes(doc.format)); %>
+<a class="review-link" href="/admin/applications/<%= item.reference %>" aria-label="View application <%= item.reference %>">
+  <% if (image) { %>
+    <img src="/applications/documents/<%= image._id %>/thumbnail" loading="lazy" alt="">
+  <% } %>
+  <span><%= item.status === 'pending' ? 'Review application' : 'View details' %> <%- include('arrow') %></span>
+</a>

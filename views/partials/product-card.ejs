@@ -1,0 +1,26 @@
+<article class="product-card">
+  <% if (item.photoKey) { %>
+    <img width="480" height="320" loading="lazy" src="/product-photos/<%= item.photoKey %>" alt="<%= item.name %>">
+  <% } %>
+  <div class="product-info">
+    <% if (manage) { %>
+      <span class="stock-label <%= item.available ? 'available' : '' %>"><%= item.available ? 'Available' : 'Unavailable' %></span>
+      <% if (!item.visible) { %><p>Hidden from directory</p><% } %>
+    <% } %>
+    <h3><%= item.name %></h3>
+    <% if (item.category) { %><p class="product-category"><%= item.category %></p><% } %>
+    <p class="product-price"><strong><%= item.priceLabel %></strong> / <%= item.unit %></p>
+    <% if (manage) { %>
+      <p><%= item.stock === null ? 'Stock not tracked' : item.stock + ' ' + item.unit + ' in stock' %></p>
+      <% if (item.photoPublic) { %>
+        <a href="/product-photos/<%= item.photoKey %>" target="_blank" rel="noopener">View listing photo</a>
+      <% } else if (item.photoKey) { %>
+        <p>Private photo</p>
+      <% } %>
+      <div class="product-controls">
+        <a href="/products/<%= item.id %>/edit">Edit</a>
+        <a class="remove-product" href="/products/<%= item.id %>/delete">Delete</a>
+      </div>
+    <% } %>
+  </div>
+</article>

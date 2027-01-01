@@ -1,0 +1,25 @@
+<form class="stack" method="post" action="<%= action %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div><label for="shopName">Stall name</label>
+    <input id="shopName" name="shopName" maxlength="100" placeholder="Meera’s Fruit Cart" value="<%= vendor.shopName %>"></div>
+  <div><label for="hours">Opening hours</label>
+    <input id="hours" name="hours" maxlength="100" placeholder="Monday to Saturday, 8 am – 6 pm" value="<%= vendor.hours %>"></div>
+  <div><label for="landmark"><%= action === '/shop' ? 'Business landmark' : 'Stall landmark' %></label>
+    <input id="landmark" name="landmark" maxlength="140" placeholder="Jayanagar market entrance" value="<%= vendor.landmark %>"></div>
+  <% if (action === '/shop') { %>
+    <div>
+      <label for="area">Directory area (optional)</label>
+      <select id="area" name="area">
+        <option value="">Use the public landmark only</option>
+        <% for (const area of workflow.wards) { %>
+          <option <%= vendor.area === area ? 'selected' : '' %>><%= area %></option>
+        <% } %>
+      </select>
+    </div>
+    <input type="hidden" name="displayOptions" value="yes">
+    <label class="check"><input type="checkbox" name="showHours" value="yes" <%= vendor.showHours ? 'checked' : '' %>> Show opening hours in the directory</label>
+    <label class="check"><input type="checkbox" name="showLandmark" value="yes" <%= vendor.showLandmark ? 'checked' : '' %>> Show the business landmark, area and confirmed pin in the directory</label>
+    <p>Use a nearby public landmark. Leave out home addresses, phone numbers and email addresses.</p>
+  <% } %>
+  <button class="button primary">Save stall details</button>
+</form>

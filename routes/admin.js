@@ -1,0 +1,31 @@
+const router = require('express').Router();
+const { requireRole, checkCsrf } = require('../middleware/access');
+const admin = require('../controllers/admin');
+const complaints = require('../controllers/complaints');
+const reports = require('../controllers/reports');
+const schemes = require('../controllers/schemes');
+
+router.use(requireRole('officer'));
+router.get('/', admin.dashboard);
+router.get('/schemes', schemes.list);
+router.get('/schemes/new', schemes.newForm);
+router.post('/schemes', checkCsrf, schemes.save);
+router.get('/schemes/:id/edit', schemes.load, schemes.editForm);
+router.post('/schemes/:id/edit', checkCsrf, schemes.load, schemes.save);
+router.post('/schemes/:id/publish', checkCsrf, schemes.load, schemes.publish);
+router.post('/schemes/:id/archive', checkCsrf, schemes.load, schemes.archive);
+router.get('/complaints', complaints.list);
+router.get('/complaints/:reference', complaints.thread);
+router.post('/complaints/:reference/assign', checkCsrf, complaints.assign);
+router.post('/complaints/:reference/reply', checkCsrf, complaints.reply);
+router.get('/complaints/:reference/resolve', complaints.resolveForm);
+router.post('/complaints/:reference/resolve', checkCsrf, complaints.resolve);
+router.get('/reports', reports.list);
+router.get('/reports/:reference', reports.detail);
+router.post('/reports/:reference/review', checkCsrf, reports.review);
+router.get('/applications', admin.list);
+router.get('/applications/:reference', admin.detail);
+router.post('/applications/:reference/assign', checkCsrf, admin.assign);
+router.post('/applications/:reference/decision', checkCsrf, admin.decide);
+
+module.exports = router;

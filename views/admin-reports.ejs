@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary support-page">
+  <a class="back" href="/admin">← Officer workspace</a>
+  <h1>Listing reports</h1>
+  <p>Review the public stall details before making a decision. Reports alone leave a listing visible.</p>
+  <div class="report-filters" role="group" aria-label="Filter reports">
+    <% for (const [value, label] of Object.entries(statuses)) { %>
+      <a href="/admin/reports?status=<%= value %>" <%- value === status ? 'aria-current="page"' : '' %>><%= label %></a>
+    <% } %>
+  </div>
+  <% if (!reports.length) { %><p class="note">No reports in this queue.</p><% } %>
+  <% for (const report of reports) { %>
+    <article class="queue-item listing">
+      <div>
+        <p class="eyebrow"><%= report.topic %></p>
+        <h3><%= report.shopName %></h3>
+        <p><%= report.reference %> · <%= date(report.createdAt) %></p>
+      </div>
+      <a href="/admin/reports/<%= report.reference %>">Review report</a>
+    </article>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

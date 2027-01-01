@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<main id="main" class="wrap secondary">
+  <p class="eyebrow">Officer access</p>
+  <h1>Officer workspace</h1>
+  <div class="workspace-identity">
+    <p>Signed in as <%= account.email %>.</p>
+    <%- include('partials/inbox-link') %>
+  </div>
+  <%- include('partials/status-counts') %>
+  <div class="queue-heading">
+    <a class="button primary" href="/admin/applications">Manage applications <%- include('partials/arrow') %></a>
+    <a class="button outline" href="/admin/complaints">Manage complaints</a>
+    <a class="button outline" href="/admin/reports">Listing reports</a>
+    <a class="button outline" href="/admin/schemes">Manage schemes</a>
+    <a href="/admin/applications?assignment=unassigned"><%= available %> awaiting assignment</a>
+  </div>
+  <h2>Next to review</h2>
+  <% if (assigned.length) { %>
+    <div class="cards officer-applications">
+      <% for (const item of assigned) { %>
+        <article class="listing">
+          <p class="eyebrow"><%= workflow.statuses[item.status] %></p>
+          <h3><%= item.personal.name %></h3>
+          <% if (item.shopName) { %><p><%= item.shopName %></p><% } %>
+          <p><%= workflow.types[item.type] %> · <%= item.trade %> · <%= item.ward %></p>
+          <p>Submitted <%= item.submittedAt.toLocaleDateString('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }) %></p>
+          <p><%= item.reference %></p>
+          <%- include('partials/review-link', { item }) %>
+        </article>
+      <% } %>
+    </div>
+  <% } else { %>
+    <p class="note">No applications are assigned to you.</p>
+  <% } %>
+  <% if (support.length) { %>
+    <h2>Mobile number support (<%= support.length %>)</h2>
+    <div class="cards officer-applications">
+      <% for (const item of support) { %>
+        <article class="listing">
+          <p class="eyebrow">Changed number</p>
+          <h3><%= item.ownerId.name %></h3>
+          <p><%= item.ownerId.email %></p>
+          <p>Requested <%= item.numberHelp.requestedAt.toLocaleDateString('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }) %></p>
+        </article>
+      <% } %>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

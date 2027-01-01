@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace record-page">
+    <a href="/products">← My products</a>
+    <section class="form-panel">
+      <h1>Delete product?</h1>
+      <% if (product.photoKey) { %>
+        <img class="product-image" src="/product-photos/<%= product.photoKey %>" alt="<%= product.name %>">
+      <% } %>
+      <p><strong><%= product.name %></strong> · <%= product.priceLabel %> / <%= product.unit %></p>
+      <p>This permanently deletes the product and its photo from your shop.</p>
+      <form class="application-actions" method="post" action="/products/<%= product.id %>/delete">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="version" value="<%= product.__v %>">
+        <a href="/products">Cancel</a>
+        <button class="button delete-product" name="confirm" value="delete">Delete product</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

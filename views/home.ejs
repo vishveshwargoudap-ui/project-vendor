@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<main id="main">
+  <section class="hero" aria-labelledby="welcome">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Street vendor portal</p>
+        <h1 id="welcome">Your stall,<br>your <em>identity.<svg viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 17C65 1 209-8 316 14c4 1 3 5-1 5C200 5 86 8 7 23c-5 1-9-4-5-6Z" fill="#f6b637"/>
+        </svg></em></h1>
+        <p class="lead">Register as a street vendor, track your application and help customers find your stall.</p>
+        <% if (typeof account !== 'undefined' && account) { %>
+        <div class="actions">
+          <a class="button primary" href="<%= account.role === 'vendor' ? '/dashboard' : '/admin' %>">Open my workspace <%- include('partials/arrow') %></a>
+        </div>
+        <% } else { %>
+        <div class="actions">
+          <a class="button primary" href="/register">Register as a vendor <%- include('partials/arrow') %></a>
+          <a class="button outline" href="/track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9l5 5v3M13 2v6h6M7 8h2M7 12h3"/><circle cx="16" cy="16" r="4.2"/><path d="m19 19 3.4 3.4"/></svg>
+            Track application
+          </a>
+        </div>
+        <p id="preview-note"><span>Already registered? <a href="/login">Vendor sign in</a> to view your status.</span></p>
+        <% } %>
+      </div>
+      <img class="market" src="/images/market.png" width="1536" height="1024" alt="A street vendor holding a mango at her fruit cart in Bengaluru" fetchpriority="high">
+    </div>
+  </section>
+  <section class="wrap quick" aria-labelledby="quick-title">
+    <h2 id="quick-title">Quick access</h2>
+    <div class="cards">
+      <a class="service vendors" href="/vendors">
+        <img src="/images/map.svg" width="112" height="110" alt="">
+        <h3>Find vendors</h3>
+        <p>Explore stalls and products near you.</p>
+        <%- include('partials/arrow') %>
+      </a>
+      <a class="service schemes" href="/schemes">
+        <img src="/images/notices.svg" width="112" height="110" alt="">
+        <h3>Schemes &amp; announcements</h3>
+        <p>Browse updates for street vendors.</p>
+        <%- include('partials/arrow') %>
+      </a>
+      <a class="service support" href="/#help">
+        <img src="/images/help.svg" width="112" height="110" alt="">
+        <h3>Help &amp; support</h3>
+        <p>Get answers to common questions.</p>
+        <%- include('partials/arrow') %>
+      </a>
+    </div>
+  </section>
+  <section id="how-it-works" class="wrap info" aria-labelledby="steps-title" tabindex="-1">
+    <div>
+      <p class="eyebrow">For vendors</p>
+      <h2 id="steps-title">How it works</h2>
+      <p>Use fictional details and sample documents for this college demo.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Create an account</h3><p>Sign in and open a new application from your vendor dashboard.</p></li>
+      <li><h3>Prepare your application</h3><p>Choose a trade and ward, describe your stall location and attach a sample document. Save a draft if you need more time.</p></li>
+      <li><h3>Review and submit</h3><p>Confirm your details and submit for review. Your dashboard shows your private reference and status.</p></li>
+    </ol>
+  </section>
+  <section id="help" class="wrap info" aria-labelledby="help-title" tabindex="-1">
+    <div>
+      <p class="eyebrow">Common questions</p>
+      <h2 id="help-title">Help &amp; support</h2>
+      <a href="/help">Get help or report a problem</a>
+    </div>
+    <div class="faqs">
+      <details><summary>Can I register my stall here?</summary><p>You can <a href="/register">create a vendor account</a> and save stall details with fictional data. This college demo cannot issue an official registration.</p></details>
+      <details><summary>How can I try the vendor search?</summary><p>Open <a href="/vendors">Find vendors</a> and search by shop, product, category or public landmark. Narrow the results by area and availability. Only published stalls with active registrations appear.</p></details>
+      <details><summary>What if I already have a registration?</summary><p>Sign in to <a href="/records/link">link your existing record</a> using a one-time code for the mobile number on file. The demo uses a private test outbox. If your number changed, <a href="/records/support">get help with your registration</a>.</p></details>
+      <details><summary>Will my private details appear in search?</summary><p>No. The public directory is for stall details only. A vendor’s home address, phone number and application documents stay private.</p></details>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

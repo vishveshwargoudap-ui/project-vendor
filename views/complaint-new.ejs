@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<main id="main" class="account-page">
+  <div class="wrap workspace support-form">
+    <a href="/complaints/mine">← My complaints</a>
+    <section class="form-panel">
+      <p class="eyebrow">Private support</p>
+      <h1>New complaint</h1>
+      <p>Only you and the assigned officer can read this thread. Use fictional details and leave out passwords and one-time codes.</p>
+      <% if (error) { %><p class="problem" role="alert"><%= error %></p><% } %>
+      <form class="stack" action="/complaints" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div>
+          <label for="topic">Topic</label>
+          <input id="topic" name="topic" required maxlength="100" placeholder="For example, registration renewal" value="<%= topic %>">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" maxlength="2000" required placeholder="Describe what happened and what help you need."><%= message %></textarea>
+        </div>
+        <button class="button primary">Submit complaint</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>
